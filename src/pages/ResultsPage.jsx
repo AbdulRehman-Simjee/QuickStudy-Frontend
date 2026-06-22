@@ -450,10 +450,16 @@ export function ResultsPage() {
                 Retake Quiz
               </Link>
               <Link
-                to="/dashboard"
+                to={`/videos/${videoId}/short-questions`}
                 className="inline-flex flex-1 items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 sm:min-w-[180px] sm:flex-none"
               >
-                Back to Dashboard
+                Attempt Short Questions
+              </Link>
+              <Link
+                to={`/videos/${videoId}`}
+                className="inline-flex flex-1 items-center justify-center rounded-xl border-2 border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 sm:min-w-[180px] sm:flex-none"
+              >
+                Back to Video
               </Link>
             </div>
           </>
