@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Eye, EyeOff, Play, FileText, Layers, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Play, FileText, Layers, Loader2, Languages } from 'lucide-react';
 import { authService } from '../services/authService.js';
 import logo from '../assets/logo.png';
 
@@ -40,6 +40,11 @@ const features = [
     icon: Layers,
     title: 'Interactive Quizzes',
     description: 'Test your knowledge with AI-generated questions',
+  },
+  {
+    icon: Languages,
+    title: 'Multilingual Support',
+    description: 'Accurate transcription in English, Urdu, and Hindi',
   },
 ];
 
