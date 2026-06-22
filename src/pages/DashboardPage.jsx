@@ -219,7 +219,7 @@ export function DashboardPage() {
           <>
             <section className="mb-8">
               <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Welcome back, {displayName}! 👋
+                Welcome, {displayName}! 👋
               </h1>
               <p className="mt-1.5 text-slate-600">Ready to continue your learning journey?</p>
               {role === 'teacher' ? (
