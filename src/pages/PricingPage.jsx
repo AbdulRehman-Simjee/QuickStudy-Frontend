@@ -86,14 +86,39 @@ export function PricingPage() {
 
   const formatExpiry = (value) => {
     const digits = value.replace(/\D/g, '').slice(0, 4);
-    if (digits.length <= 2) return digits;
-    return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    if (digits.length <= 2) {
+      if (digits.length === 2 && Number(digits) > 12) {
+        return '12';
+      }
+      return digits;
+    }
+    let month = digits.slice(0, 2);
+    if (Number(month) > 12) month = '12';
+    if (Number(month) === 0) month = '01';
+    return `${month}/${digits.slice(2)}`;
   };
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
     if (!cardNumber.trim() || !expiry.trim() || !cvv.trim() || !nameOnCard.trim()) {
       toast.error('Please fill all payment fields');
+      return;
+    }
+
+    const cardDigits = cardNumber.replace(/\D/g, '');
+    if (cardDigits.length !== 16) {
+      toast.error('Card number must be exactly 16 digits');
+      return;
+    }
+
+    if (cvv.trim().length !== 3) {
+      toast.error('CVV must be exactly 3 digits');
+      return;
+    }
+
+    const nameWordCount = nameOnCard.trim().split(/\s+/).filter(Boolean).length;
+    if (nameWordCount < 2) {
+      toast.error('Please enter the full name as it appears on the card');
       return;
     }
 
@@ -417,11 +442,6 @@ export function PricingPage() {
                   placeholder="Abdul Rehman"
                   className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#6F9F6B] focus:ring-2 focus:ring-[#6F9F6B]/20"
                 />
-              </div>
-
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-                <p>🔒 Secure Payment</p>
-                <p className="mt-0.5">SSL encrypted</p>
               </div>
 
               <div className="pt-1">
