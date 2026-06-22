@@ -2,7 +2,7 @@ import { api } from './api.js';
 
 export const videoService = {
   list() {
-    return api.get('/videos').then((r) => r.data);
+    return api.get('/videos/').then((r) => r.data);
   },
 
   getById(videoId) {
