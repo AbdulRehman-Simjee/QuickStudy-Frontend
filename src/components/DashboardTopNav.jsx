@@ -128,11 +128,12 @@ export function DashboardTopNav() {
               </NavLink>
             </>
           )}
-          {!isTeacher && !isPro ? (
+          {!isTeacher ? (
             <NavLink to="/pricing" className={navLinkClass}>
               ⭐ Upgrade
             </NavLink>
-          ) : isPro ? (
+          ) : null}
+          {!isTeacher && isPro ? (
             <span className="rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">
               ✓ Pro
             </span>
@@ -240,11 +241,12 @@ export function DashboardTopNav() {
               </NavLink>
             </>
           )}
-          {!isTeacher && !isPro ? (
+          {!isTeacher ? (
             <NavLink to="/pricing" className={navLinkClass}>
               ⭐ Upgrade
             </NavLink>
-          ) : isPro ? (
+          ) : null}
+          {!isTeacher && isPro ? (
             <span className="rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">
               ✓ Pro
             </span>

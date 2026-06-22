@@ -76,6 +76,12 @@ export function SignupPage() {
       return;
     }
 
+    const nameWordCount = normalizedFullName.split(/\s+/).filter(Boolean).length;
+    if (nameWordCount < 2) {
+      toast.error('Please enter your full name (first and last name)');
+      return;
+    }
+
     if (!EMAIL_REGEX.test(normalizedEmail)) {
       toast.error('Please enter a valid email address');
       return;
